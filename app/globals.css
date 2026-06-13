@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+body {
+  background: linear-gradient(
+    135deg,
+    #000000,
+    #0f172a,
+    #1e1b4b
+  );
+  background-size: 400% 400%;
+  animation: glow 12s ease infinite;
+}
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #ff003c,
+    #ffee00,
+    #00ffff
+  );
+
+  animation: floatParticle 6s infinite ease-in-out;
+  box-shadow:
+    0 0 10px #ff003c,
+    0 0 20px #ffee00,
+    0 0 30px #00ffff;
+}
+
+.electric-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: electricFlow 3s linear infinite;
+  filter: drop-shadow(0 0 10px #ff003c);
+}
+
+.electric-line2 {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: electricFlow 2s linear infinite;
+  filter: drop-shadow(0 0 15px #00ffff);
+}
+
+@keyframes electricFlow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.chip {
+  position: absolute;
+  font-size: 28px;
+  animation: chipFloat 12s infinite linear;
+  opacity: 0.8;
+}
+
+@keyframes chipFloat {
+  from {
+    transform: translateY(100vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-120vh) rotate(360deg);
+  }
+}
+
+.binary {
+  position: absolute;
+  color: #00ffff;
+  font-size: 12px;
+  top: -50px;
+  animation: binaryRain 10s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes binaryRain {
+  from {
+    transform: translateY(-50px);
+  }
+  to {
+    transform: translateY(120vh);
+  }
+}
+.spark1{
+  animation: orbit 2s linear infinite;
+}
+.spark2{
+  animation: orbit 3s linear infinite reverse;
+}
+.spark3{
+  animation: orbit 2.5s linear infinite;
+}
+
+@keyframes orbit{
+  from{
+    transform: rotate(0deg) translateX(90px);
+  }
+  to{
+    transform: rotate(360deg) translateX(90px);
+  }
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1.5s linear infinite;
+}
+@keyframes lightning {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  20% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.lightning {
+  position: absolute;
+  width: 2px;
+  height: 200px;
+  background: linear-gradient(
+    to bottom,
+    #00ffff,
+    #ffff00,
+    transparent
+  );
+  animation: lightning 3s infinite;
+}
+@keyframes medicineFloat {
+  0% {
+    transform: translateX(-100px) translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateX(50vw) translateY(-30px) rotate(180deg);
+  }
+
+  100% {
+    transform: translateX(110vw) translateY(0px) rotate(360deg);
+  }
+}
+
+.medicine-float {
+  position: absolute;
+  animation: medicineFloat 12s linear infinite;
+  opacity: 0.25;
+}
+@keyframes heartbeatMove {
+  0% {
+    stroke-dashoffset: 1000;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.heartbeat-line {
+  stroke-dasharray: 1000;
+  animation: heartbeatMove 6s linear infinite;
+}
+.heartbeat-line {
+  filter:
+    drop-shadow(0 0 5px cyan)
+    drop-shadow(0 0 15px cyan)
+    drop-shadow(0 0 25px cyan);
+}
+.capsule{
+  position:absolute;
+  font-size:40px;
+  opacity:.2;
+  animation: floatCapsule 15s linear infinite;
+}
+
+.capsule1{top:10%;left:-10%;}
+.capsule2{top:30%;left:-15%;animation-delay:3s;}
+.capsule3{top:50%;left:-10%;animation-delay:6s;}
+.capsule4{top:70%;left:-15%;animation-delay:9s;}
+.capsule5{top:85%;left:-10%;animation-delay:12s;}
+
+@keyframes floatCapsule{
+  from{
+    transform:translateX(0) rotate(0deg);
+  }
+
+  to{
+    transform:translateX(130vw) rotate(360deg);
+  }
+}
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 50%;
+  animation: float 8s infinite ease-in-out;
+}
+
+.p1 { top: 10%; left: 20%; animation-duration: 6s; }
+.p2 { top: 30%; left: 70%; animation-duration: 8s; }
+.p3 { top: 50%; left: 40%; animation-duration: 7s; }
+.p4 { top: 70%; left: 80%; animation-duration: 9s; }
+.p5 { top: 85%; left: 30%; animation-duration: 10s; }
+.p6 { top: 20%; left: 90%; animation-duration: 6s; }
+
+@keyframes float {
+  0% { transform: translateY(0px); opacity: 0.3; }
+  50% { transform: translateY(-20px); opacity: 0.8; }
+  100% { transform: translateY(0px); opacity: 0.3; }
+}
+
+/* Skill chips */
+.skill-chip-cyan,
+.skill-chip-violet,
+.skill-chip-yellow {
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.skill-chip-cyan {
+  background: rgba(34,211,238,0.1);
+  border: 1px solid rgba(34,211,238,0.3);
+  color: #a5f3fc;
+}
+
+.skill-chip-violet {
+  background: rgba(168,85,247,0.1);
+  border: 1px solid rgba(168,85,247,0.3);
+  color: #e9d5ff;
+}
+
+.skill-chip-yellow {
+  background: rgba(234,179,8,0.1);
+  border: 1px solid rgba(234,179,8,0.3);
+  color: #fef08a;
+}
+
+.skill-chip-cyan:hover,
+.skill-chip-violet:hover,
+.skill-chip-yellow:hover {
+  transform: scale(1.08);
+  filter: brightness(1.3);
+}
+.skill-chip-green{
+  padding:12px 20px;
+  border-radius:999px;
+  border:1px solid rgba(34,197,94,0.4);
+  background:rgba(34,197,94,0.1);
+  color:#86efac;
+  transition:0.3s;
+}
+
+.skill-chip-green:hover{
+  transform:translateY(-4px);
+  box-shadow:0 0 20px rgba(34,197,94,0.4);
+}
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff,
+    #00ffff,
+    #ff00ff
+  );
+  box-shadow:
+    0 0 10px #00ffff,
+    0 0 20px #ff00ff,
+    0 0 30px #ffffff;
+
+  animation: sparkleFade 1s linear forwards;
+  z-index: 9999;
+}
+
+@keyframes sparkleFade {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.sparkle-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+
+  background: white;
+
+  box-shadow:
+    0 0 10px cyan,
+    0 0 20px violet,
+    0 0 30px white;
+
+  animation: floatingSparkle 5s infinite ease-in-out;
+}
+
+@keyframes floatingSparkle {
+
+  0% {
+    opacity: 0;
+    transform: translateY(0px) scale(0.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-40px) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-80px) scale(0.5);
+  }
+}
+.bg-sparkle {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+
+  background: white;
+
+  opacity: 0.9;
+
+  box-shadow:
+    0 0 15px #ffffff,
+    0 0 30px #00ffff,
+    0 0 50px #00ffff,
+    0 0 70px #a855f7,
+    0 0 90px #ffffff;
+
+  animation: floatingSparkle 6s infinite ease-in-out;
+}
+@keyframes floatingSparkle {
+
+  0% {
+    opacity: 0;
+    transform: translateY(0px) scale(0.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-80px) scale(1.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-160px) scale(0.5);
+  }
+}
+.sparkle-container {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(0,255,255,0.08), transparent 30%),
+    radial-gradient(circle at 80% 30%, rgba(168,85,247,0.08), transparent 30%),
+    radial-gradient(circle at 50% 80%, rgba(255,255,255,0.05), transparent 30%);
+}
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+
+  width: 0;
+  height: 2px;
+
+  background: linear-gradient(
+    90deg,
+    #00ffff,
+    #a855f7,
+    #facc15
+  );
+
+  transition: 0.4s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
